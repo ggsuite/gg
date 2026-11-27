@@ -125,7 +125,4 @@ Generates a ticket-level `CLAUDE.md` by reading each repo's own `CLAUDE.md` in d
 Each source file in `lib/src/` must have a corresponding test file in `test/` at the same relative path.
 
 <!-- helix:claude_md:start -->
-
-@.claude/CLAUDE_dna_gg.md
-
 <!-- helix:claude_md:end -->
