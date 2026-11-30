@@ -80,7 +80,7 @@ the suite is redirected at once without touching its call sites. This is
 what makes the WebAssembly build in
 [`gg-js`](https://github.com/tssuite/gg-js) possible.
 
-`doc/wasm-host-delegates.md` documents which `dart:io` APIs a Wasm build
+`doc/en/wasm-host-delegates.md` documents which `dart:io` APIs a Wasm build
 cannot use and where each one is delegated. Two rules follow from it:
 
 - **Never call `Process.run`, `Platform.*` or set `exitCode` directly.** Use
@@ -125,7 +125,4 @@ Generates a ticket-level `CLAUDE.md` by reading each repo's own `CLAUDE.md` in d
 Each source file in `lib/src/` must have a corresponding test file in `test/` at the same relative path.
 
 <!-- helix:claude_md:start -->
-
-@.claude/CLAUDE_dna_gg.md
-
 <!-- helix:claude_md:end -->
