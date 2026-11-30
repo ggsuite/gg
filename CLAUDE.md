@@ -80,7 +80,7 @@ the suite is redirected at once without touching its call sites. This is
 what makes the WebAssembly build in
 [`gg-js`](https://github.com/tssuite/gg-js) possible.
 
-`doc/wasm-host-delegates.md` documents which `dart:io` APIs a Wasm build
+`doc/en/wasm-host-delegates.md` documents which `dart:io` APIs a Wasm build
 cannot use and where each one is delegated. Two rules follow from it:
 
 - **Never call `Process.run`, `Platform.*` or set `exitCode` directly.** Use
