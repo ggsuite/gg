@@ -26,7 +26,8 @@
       "gg_multi": "workspace/ticket commands, ggCliVersion",
       "gg_one": "standalone commands (gg one), GgPrompts",
       "helix": "DNA commands (gg dna)",
-      "gg_jira": "Jira sync (gg jira: GgJira), JiraTransport.current for GgHost.http",
+      "gg_jira": "Jira sync (gg jira: GgJira)",
+      "http": "GgHttpClient: package:http requests through GgHost.http (runWithClient in runGg)",
       "gg_create_repo": "gg do create repo",
       "gg_process": "GgProcessDelegate, GgPlatformDelegate, ggRunProcess",
       "gg_args": "GgCommandRunner",
@@ -37,7 +38,7 @@
 
     // "<repo-b>": "why / API"
     "usedBy": {
-      "@tssuite/gg-js": "embeds gg as WASM via GgHost"
+      "ggwsm": "embeds gg as WASM via GgHost (npm @tssuite/ggwsm)"
     }
   }
 }

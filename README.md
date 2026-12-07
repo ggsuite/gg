@@ -119,7 +119,8 @@ access token in the environment variable `JIRA_TOKEN`:
 | `gg jira token`          | how to create and set the Jira token                       |
 
 Like `gg dna`, `gg jira` works on a single repo and runs in both modes.
-In an embedded gg, the requests go through `GgHost.http`.
+In an embedded gg, every `package:http` request goes through
+`GgHost.http`, see `GgHttpClient`.
 
 ## Workspace commands (`gg_multi`)
 

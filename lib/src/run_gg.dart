@@ -8,10 +8,12 @@ import 'package:gg_args/gg_args.dart';
 import 'package:gg_log/gg_log.dart';
 import 'package:gg_multi/gg_multi.dart' as gg_multi;
 import 'package:gg_process/gg_process.dart';
+import 'package:http/http.dart' as http;
 
 import 'commands/gg.dart';
 import 'gg_version.dart';
 import 'host/gg_host.dart';
+import 'host/gg_http_client.dart';
 import 'project_detector.dart';
 import 'windows_developer_mode.dart';
 
@@ -27,7 +29,22 @@ import 'windows_developer_mode.dart';
 ///
 /// On Windows, gg refuses to run without the developer mode, see
 /// [checkWindowsDeveloperMode].
+///
+/// When the installed [GgHost] offers [GgHost.http], every request of
+/// `package:http` goes through it, see [GgHttpClient].
 Future<int> runGg({
+  required List<String> args,
+  required GgLog ggLog,
+  ProjectMode Function()? detectMode,
+}) {
+  Future<int> run() => _runGg(args: args, ggLog: ggLog, detectMode: detectMode);
+  final callbacks = GgHost.installed?.http;
+  return callbacks == null
+      ? run()
+      : http.runWithClient(run, () => GgHttpClient(callbacks));
+}
+
+Future<int> _runGg({
   required List<String> args,
   required GgLog ggLog,
   ProjectMode Function()? detectMode,

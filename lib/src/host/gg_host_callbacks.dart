@@ -327,8 +327,8 @@ class GgPromptCallbacks {
 }
 
 // .............................................................................
-/// The network gg sends its HTTP requests through, e.g. those of
-/// `gg jira`.
+/// The network every `package:http` request of gg goes through, see
+/// [GgHttpClient].
 ///
 /// A Wasm build has no `dart:io` network. An embedder that can reach the
 /// network itself — Node's `fetch`, say — supplies this; without it the
