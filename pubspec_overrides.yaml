@@ -6,6 +6,8 @@
 dependency_overrides:
   gg_jira:
     path: ../gg_jira
+  gg_multi_commit:
+    path: ../gg_multi_commit
   gg_multi_workspace:
     path: ../gg_multi_workspace
   gg_one_commit:
