@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 17.8.0 - 2026-12-07
 
 ### Added
 
@@ -10,10 +10,6 @@
 
 - Upgrade the SDK and the DNA and run migrate_doc_structure.dart
 - Send every package:http request through GgHost.http
-
-GgHttpClient sends the requests through GgHttpCallbacks
-runGg runs in http.runWithClient when the host offers http
-Name ggwsm as user of GgHost in index.jsonc
 
 ## 17.7.2 - 2026-11-14
 
