@@ -5,13 +5,14 @@ scale — from running pre-commit checks in a single package to
 orchestrating commits, pushes, reviews and publishes across all
 repositories of a ticket.
 
-It is a thin CLI shell that combines three backend packages:
+It is a thin CLI shell that combines four backend packages:
 
 | Package    | Scope                         | Purpose                                                |
 | ---------- | ----------------------------- | ------------------------------------------------------ |
 | `gg_one`   | a single Dart/TypeScript repo | pre-commit checks (analyze, format, test, coverage, …) |
 | `gg_multi` | a multi-repo ticket workspace | run commands across all repos of a ticket in dep order |
 | `helix`    | the DNA of a single repo      | instantiate configs, docs, scripts and skills from DNA packages |
+| `gg_jira`  | a project management repo     | sync its user stories with Jira in both directions     |
 
 `gg` detects where you run it:
 
@@ -42,6 +43,7 @@ links. Enable it under Settings → System → For developers → Developer Mode
 gg
 ├── one  <subcommand>      Single-repo mode (gg_one)
 ├── dna  <subcommand>      DNA engine (helix)
+├── jira <status|pull|push|token>  Jira sync of user stories (gg_jira)
 ├── can  <commit|push|publish|review>
 ├── did  <commit|push|review>
 └── do   <commit|push|review|publish|claude|code|
@@ -101,6 +103,24 @@ Like `gg one`, `gg dna` works on a single repo, and it therefore runs in
 both modes: inside a ticket workspace and in a standalone project.
 `helix` remains available as its own executable — `gg dna <cmd>` and
 `helix <cmd>` do the same thing.
+
+## When to use `gg jira`
+
+`gg jira` syncs the user stories of a project management repo with Jira
+Data Center or Server, through [`gg_jira`](https://github.com/ggsuite/gg_jira).
+The settings are in `jira.jsonc` at the root of the repo, the personal
+access token in the environment variable `JIRA_TOKEN`:
+
+| Command                  | Purpose                                                    |
+| ------------------------ | ---------------------------------------------------------- |
+| `gg jira status`         | what is new, changed or in conflict; changes nothing       |
+| `gg jira pull [--write]` | what changed in Jira; `--write` takes over sprint and lead |
+| `gg jira push [files]`   | create and update the stories; `--write`, `--resolved`     |
+| `gg jira token`          | how to create and set the Jira token                       |
+
+Like `gg dna`, `gg jira` works on a single repo and runs in both modes.
+In an embedded gg, every `package:http` request goes through
+`GgHost.http`, see `GgHttpClient`.
 
 ## Workspace commands (`gg_multi`)
 

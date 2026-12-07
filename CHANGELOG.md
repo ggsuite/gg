@@ -1,10 +1,15 @@
 # Changelog
 
-## Unreleased
+## 17.8.0 - 2026-12-07
+
+### Added
+
+- Add gg jira: sync user stories with Jira
 
 ### Changed
 
 - Upgrade the SDK and the DNA and run migrate_doc_structure.dart
+- Send every package:http request through GgHost.http
 
 ## 17.7.2 - 2026-11-14
 

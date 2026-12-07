@@ -9,6 +9,7 @@ import 'dart:io';
 import 'package:gg/gg.dart';
 import 'package:gg_is_github/gg_is_github.dart';
 import 'package:gg_multi/gg_multi.dart' as gg_multi;
+import 'package:http/http.dart' as http;
 import 'package:test/test.dart';
 
 import 'fake_windows_developer_mode.dart';
@@ -109,6 +110,53 @@ void main() {
 
           expect(host.processCalls, isEmpty);
           expect(messages.join('\n'), contains('Not a workspace.'));
+        });
+      });
+
+      group('- package:http', () {
+        test('is what package:http uses inside runGg under a host', () async {
+          http.Client? used;
+          final memory = InMemoryHost().ggHost;
+          GgHost.install(
+            GgHost(
+              fileSystem: memory.fileSystem,
+              process: memory.process,
+              platform: memory.platform,
+              console: memory.console,
+              http: GgHttpCallbacks(
+                send: (m, u, h, b) async => (status: 200, body: ''),
+              ),
+            ),
+          );
+          addTearDown(GgHost.uninstall);
+
+          await runGg(
+            args: ['can', 'commit'],
+            ggLog: (_) {},
+            detectMode: () {
+              used = http.Client();
+              return ProjectMode.unknown;
+            },
+          );
+
+          expect(used, isA<GgHttpClient>());
+        });
+
+        test('leaves package:http alone without host http', () async {
+          http.Client? used;
+          GgHost.install(InMemoryHost().ggHost);
+          addTearDown(GgHost.uninstall);
+
+          await runGg(
+            args: ['can', 'commit'],
+            ggLog: (_) {},
+            detectMode: () {
+              used = http.Client();
+              return ProjectMode.unknown;
+            },
+          );
+
+          expect(used, isNot(isA<GgHttpClient>()));
         });
       });
 

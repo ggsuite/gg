@@ -327,6 +327,28 @@ class GgPromptCallbacks {
 }
 
 // .............................................................................
+/// The network every `package:http` request of gg goes through, see
+/// [GgHttpClient].
+///
+/// A Wasm build has no `dart:io` network. An embedder that can reach the
+/// network itself — Node's `fetch`, say — supplies this; without it the
+/// commands that need the network fail with the error `dart:io` throws.
+class GgHttpCallbacks {
+  /// Default constructor
+  const GgHttpCallbacks({required this.send});
+
+  /// Sends [body] with [method] to [url] and returns the status and the
+  /// body of the answer, decoded as UTF-8.
+  final Future<({int status, String body})> Function(
+    String method,
+    String url,
+    Map<String, String> headers,
+    String? body,
+  )
+  send;
+}
+
+// .............................................................................
 /// Thrown when gg asks the host for something the embedder does not
 /// implement.
 class GgHostUnsupportedError extends UnsupportedError {

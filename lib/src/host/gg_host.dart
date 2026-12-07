@@ -55,6 +55,7 @@ class GgHost {
     required this.platform,
     required this.console,
     this.prompts,
+    this.http,
     this.onExit,
   });
 
@@ -76,6 +77,9 @@ class GgHost {
   /// naming the flag to pass instead — it never hangs waiting for input
   /// nobody can give.
   final GgPromptCallbacks? prompts;
+
+  /// Sends HTTP requests, or `null` to keep the network of `dart:io`.
+  final GgHttpCallbacks? http;
 
   /// Called when gg calls `exit(code)`. Must not return.
   ///

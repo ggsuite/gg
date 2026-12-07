@@ -31,8 +31,20 @@ void main() {
       expect(output.join('\n'), contains('Usage:'));
     });
 
-    test('registers one, multi and dna namespaces', () {
-      expect(ggCommand.subcommands.keys, containsAll(['one', 'multi', 'dna']));
+    test('registers one, multi, dna and jira namespaces', () {
+      expect(
+        ggCommand.subcommands.keys,
+        containsAll(['one', 'multi', 'dna', 'jira']),
+      );
+    });
+
+    test('registers the Jira sync under jira', () {
+      expect(ggCommand.subcommands['jira']!.subcommands.keys, [
+        'status',
+        'pull',
+        'push',
+        'token',
+      ]);
     });
 
     test('does NOT register the removed run command', () {
@@ -81,6 +93,7 @@ void main() {
         final expected = [
           'one',
           'dna',
+          'jira',
           ...gg_multi.GgMulti(ggLog: ggLog).subcommands.keys,
         ];
         for (final name in expected) {

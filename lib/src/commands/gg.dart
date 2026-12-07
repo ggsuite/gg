@@ -11,6 +11,7 @@ import 'package:gg_log/gg_log.dart';
 import 'package:gg_multi/gg_multi.dart' as gg_multi;
 
 import 'package:gg_create_repo/gg_create_repo.dart' show GgDna;
+import 'package:gg_jira/gg_jira.dart' show GgJira;
 
 import 'gg_multi.dart';
 import 'gg_one.dart';
@@ -22,6 +23,7 @@ class Gg extends Command<void> {
     addSubcommand(GgOne(ggLog: ggLog));
     addSubcommand(GgMultiNamespace(ggLog: ggLog));
     addSubcommand(GgDna(ggLog: ggLog));
+    addSubcommand(GgJira(ggLog: ggLog));
 
     // Register all gg_multi subcommands directly at the root: inside a gg
     // ticket workspace `gg <command>` runs gg multi by default. Standalone

@@ -140,6 +140,7 @@ const Set<String> modeIndependentCommands = {
   'one',
   'multi',
   'dna',
+  'jira',
   'run',
   'help',
 };
