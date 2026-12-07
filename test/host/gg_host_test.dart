@@ -10,6 +10,7 @@ import 'dart:io';
 import 'package:gg/gg.dart';
 import 'package:gg_console_colors/gg_console_colors.dart';
 import 'package:gg_is_github/gg_is_github.dart';
+import 'package:gg_jira/gg_jira.dart' show IoJiraTransport, JiraTransport;
 import 'package:gg_process/gg_process.dart';
 import 'package:path/path.dart' as p;
 import 'package:test/test.dart';
@@ -328,6 +329,46 @@ void main() {
         // actionable message; a native build keeps its own prompts.
         GgHost.install(InMemoryHost().ggHost);
         expect(GgPrompts.current, GgPrompts.defaultPrompts);
+      });
+
+      test('sends the HTTP requests of gg jira through the host', () async {
+        final sent = <String>[];
+        final host = InMemoryHost();
+        GgHost.install(
+          GgHost(
+            fileSystem: host.ggHost.fileSystem,
+            process: host.ggHost.process,
+            platform: host.ggHost.platform,
+            console: host.ggHost.console,
+            http: GgHttpCallbacks(
+              send: (method, url, headers, body) async {
+                sent.add('$method $url ${headers['Accept']} $body');
+                return (status: 200, body: '{"ok":true}');
+              },
+            ),
+          ),
+        );
+
+        final answer = await JiraTransport.current.send(
+          method: 'PUT',
+          url: Uri.parse('https://jira.example.com/rest/api/2/issue/A-1'),
+          headers: {'Accept': 'application/json'},
+          body: '{}',
+        );
+        expect(answer.status, 200);
+        expect(answer.body, '{"ok":true}');
+        expect(sent, [
+          'PUT https://jira.example.com/rest/api/2/issue/A-1 '
+              'application/json {}',
+        ]);
+
+        GgHost.uninstall();
+        expect(JiraTransport.current, isA<IoJiraTransport>());
+      });
+
+      test('keeps the network of dart:io without host http', () {
+        GgHost.install(InMemoryHost().ggHost);
+        expect(JiraTransport.current, isA<IoJiraTransport>());
       });
 
       test('is remembered in GgHost.installed', () {

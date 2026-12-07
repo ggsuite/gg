@@ -186,4 +186,17 @@ void main() {
       expect(await callbacks.input('Say', '', '', false), 'answered');
     });
   });
+
+  // ###########################################################################
+  group('GgHttpCallbacks', () {
+    test('sends a request and returns status and body', () async {
+      final callbacks = GgHttpCallbacks(
+        send: (method, url, headers, body) async =>
+            (status: 201, body: '$method $url ${headers['a']} $body'),
+      );
+      final answer = await callbacks.send('POST', 'https://x', {'a': 'b'}, 'c');
+      expect(answer.status, 201);
+      expect(answer.body, 'POST https://x b c');
+    });
+  });
 }

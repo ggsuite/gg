@@ -10,6 +10,7 @@ import 'dart:io';
 
 import 'package:gg_console_colors/gg_console_colors.dart';
 import 'package:gg_is_github/gg_is_github.dart';
+import 'package:gg_jira/gg_jira.dart';
 import 'package:gg_one/gg_one.dart' show GgPrompts;
 import 'package:gg_process/gg_process.dart';
 
@@ -55,6 +56,7 @@ class GgHost {
     required this.platform,
     required this.console,
     this.prompts,
+    this.http,
     this.onExit,
   });
 
@@ -76,6 +78,9 @@ class GgHost {
   /// naming the flag to pass instead — it never hangs waiting for input
   /// nobody can give.
   final GgPromptCallbacks? prompts;
+
+  /// Sends HTTP requests, or `null` to keep the network of `dart:io`.
+  final GgHttpCallbacks? http;
 
   /// Called when gg calls `exit(code)`. Must not return.
   ///
@@ -104,6 +109,11 @@ class GgHost {
     final prompts = host.prompts;
     GgPrompts.current = prompts == null ? null : _HostPrompts(prompts);
 
+    final http = host.http;
+    JiraTransport.current = http == null
+        ? const IoJiraTransport()
+        : _HostJiraTransport(http);
+
     // Both packages read `Platform.environment` lazily and both offer an
     // override that keeps them from ever touching `dart:io`.
     ggColorsEnabled =
@@ -121,6 +131,7 @@ class GgHost {
     ggColorsEnabled = null;
     testIsGitHub = null;
     GgPrompts.current = null;
+    JiraTransport.current = const IoJiraTransport();
   }
 
   /// The host currently installed, or `null` when gg uses `dart:io`.
@@ -353,4 +364,23 @@ class _HostPrompts extends GgPrompts {
     initialText ?? '',
     asMessageEditor,
   );
+}
+
+// #############################################################################
+/// Sends the requests of `gg jira` through [GgHttpCallbacks].
+class _HostJiraTransport extends JiraTransport {
+  const _HostJiraTransport(this._callbacks);
+
+  final GgHttpCallbacks _callbacks;
+
+  @override
+  Future<JiraResponse> send({
+    required String method,
+    required Uri url,
+    required Map<String, String> headers,
+    String? body,
+  }) async {
+    final answer = await _callbacks.send(method, '$url', headers, body);
+    return JiraResponse(status: answer.status, body: answer.body);
+  }
 }

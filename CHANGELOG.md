@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+### Added
+
+- Add gg jira: sync user stories with Jira
+
+gg jira status, pull, push and token from gg_jira
+GgHost.http sends the HTTP requests in an embedded gg
+
 ### Changed
 
 - Upgrade the SDK and the DNA and run migrate_doc_structure.dart
