@@ -7,12 +7,12 @@ repositories of a ticket.
 
 It is a thin CLI shell that combines four backend packages:
 
-| Package    | Scope                         | Purpose                                                |
-| ---------- | ----------------------------- | ------------------------------------------------------ |
-| `gg_one`   | a single Dart/TypeScript repo | pre-commit checks (analyze, format, test, coverage, …) |
-| `gg_multi` | a multi-repo ticket workspace | run commands across all repos of a ticket in dep order |
+| Package    | Scope                         | Purpose                                                         |
+| ---------- | ----------------------------- | --------------------------------------------------------------- |
+| `gg_one`   | a single Dart/TypeScript repo | pre-commit checks (analyze, format, test, coverage, …)          |
+| `gg_multi` | a multi-repo ticket workspace | run commands across all repos of a ticket in dep order          |
 | `helix`    | the DNA of a single repo      | instantiate configs, docs, scripts and skills from DNA packages |
-| `gg_jira`  | a project management repo     | sync its user stories with Jira in both directions     |
+| `gg_jira`  | a project management repo     | sync its epics and tickets with Jira in both directions         |
 
 `gg` detects where you run it:
 
@@ -43,7 +43,7 @@ links. Enable it under Settings → System → For developers → Developer Mode
 gg
 ├── one  <subcommand>      Single-repo mode (gg_one)
 ├── dna  <subcommand>      DNA engine (helix)
-├── jira <status|pull|push|token>  Jira sync of user stories (gg_jira)
+├── jira <status|pull|push|token>  Jira sync of epics and tickets (gg_jira)
 ├── can  <commit|push|publish|review>
 ├── did  <commit|push|review>
 └── do   <commit|push|review|publish|claude|code|
@@ -95,9 +95,9 @@ package — the DNA engine. It resolves the DNA packages a repo declares as
 dev-dependencies (`dna_dart`, `dna-ts`, `dna_readme`, …) and instantiates
 their content — configs, docs, scripts and agent skills — into the repo:
 
-| Command         | Purpose                                                        |
-| --------------- | -------------------------------------------------------------- |
-| `gg dna init`   | place the DNA test that instantiates the project DNA on every test run |
+| Command       | Purpose                                                                |
+| ------------- | ---------------------------------------------------------------------- |
+| `gg dna init` | place the DNA test that instantiates the project DNA on every test run |
 
 Like `gg one`, `gg dna` works on a single repo, and it therefore runs in
 both modes: inside a ticket workspace and in a standalone project.
@@ -106,17 +106,20 @@ both modes: inside a ticket workspace and in a standalone project.
 
 ## When to use `gg jira`
 
-`gg jira` syncs the user stories of a project management repo with Jira
+`gg jira` syncs the epics and tickets of a project management repo with Jira
 Data Center or Server, through [`gg_jira`](https://github.com/ggsuite/gg_jira).
 The settings are in `jira.jsonc` at the root of the repo, the personal
-access token in the environment variable `JIRA_TOKEN`:
+access token in the environment variable `JIRA_TOKEN`. Nothing syncs by
+itself: the coding agent names the files it pushes. A ticket in no active
+or future sprint goes into the sprint of `jira.jsonc`; no sprint is ever
+created:
 
-| Command                  | Purpose                                                    |
-| ------------------------ | ---------------------------------------------------------- |
-| `gg jira status`         | what is new, changed or in conflict; changes nothing       |
-| `gg jira pull [--write]` | what changed in Jira; `--write` takes over sprint and lead |
-| `gg jira push [files]`   | create and update the stories; `--write`, `--resolved`     |
-| `gg jira token`          | how to create and set the Jira token                       |
+| Command                  | Purpose                                                                                                  |
+| ------------------------ | -------------------------------------------------------------------------------------------------------- |
+| `gg jira status`         | what is new, changed or in conflict; changes nothing                                                     |
+| `gg jira pull [--write]` | what changed in Jira; `--write` takes over sprint and lead                                               |
+| `gg jira push <files>`   | create and update the named epics and tickets, `--all` every new or changed one; `--write`, `--resolved` |
+| `gg jira token`          | how to create and set the Jira token                                                                     |
 
 Like `gg dna`, `gg jira` works on a single repo and runs in both modes.
 In an embedded gg, every `package:http` request goes through
@@ -129,20 +132,20 @@ across all repos of a ticket — they run by default, directly at the
 root. See the `gg_multi` README and `handbook.md` for the full
 command surface; the most important ones are:
 
-| Command                    | Purpose                                             |
-| -------------------------- | --------------------------------------------------- |
-| `gg do init workspace`     | initialise the workspace                            |
+| Command                    | Purpose                                                             |
+| -------------------------- | ------------------------------------------------------------------- |
+| `gg do init workspace`     | initialise the workspace                                            |
 | `gg do add <target>`       | add a repo, a regexp match or a whole org to the workspace / ticket |
-| `gg do create ticket <id>` | create `tickets/<id>/` with a `.ticket` file        |
-| `gg do code`               | open the ticket in VS Code                          |
-| `gg can commit`            | check whether all ticket repos can commit           |
-| `gg do commit -m "…"`      | commit in every ticket repo in dependency order     |
-| `gg can push` / `do push`  | check / merge main into and push every ticket repo  |
-| `gg do review`             | push, open pull requests and record the review      |
-| `gg did review`            | report whether the current state was reviewed       |
-| `gg do publish`            | publish every publishable package of the ticket     |
-| `gg do ls repos`           | list repos in the ocean                             |
-| `gg do claude`             | generate an aggregated `CLAUDE.md` for the ticket   |
+| `gg do create ticket <id>` | create `tickets/<id>/` with a `.ticket` file                        |
+| `gg do code`               | open the ticket in VS Code                                          |
+| `gg can commit`            | check whether all ticket repos can commit                           |
+| `gg do commit -m "…"`      | commit in every ticket repo in dependency order                     |
+| `gg can push` / `do push`  | check / merge main into and push every ticket repo                  |
+| `gg do review`             | push, open pull requests and record the review                      |
+| `gg did review`            | report whether the current state was reviewed                       |
+| `gg do publish`            | publish every publishable package of the ticket                     |
+| `gg do ls repos`           | list repos in the ocean                                             |
+| `gg do claude`             | generate an aggregated `CLAUDE.md` for the ticket                   |
 
 ## Step-by-step: working on a ticket end-to-end
 

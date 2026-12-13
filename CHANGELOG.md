@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Sync epics and tickets with gg jira from gg_jira 0.2
+
+gg jira push needs the files or --all
+Tickets in no active or future sprint go into the sprint of jira.jsonc
+
 ## 17.8.0 - 2026-12-07
 
 ### Added
