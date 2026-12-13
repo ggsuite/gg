@@ -348,10 +348,9 @@ packages:
   gg_jira:
     dependency: "direct main"
     description:
-      name: gg_jira
-      sha256: fec6d2c550b4c14a99b2fd2445df8404017542276f3833e784e0c9650693d865
-      url: "https://pub.dev"
-    source: hosted
+      path: "../gg_jira"
+      relative: true
+    source: path
     version: "0.1.0"
   gg_json:
     dependency: transitive
