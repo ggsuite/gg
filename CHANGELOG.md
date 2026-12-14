@@ -1,5 +1,11 @@
 # Changelog
 
+## 17.9.0 - 2026-12-14
+
+### Changed
+
+- Sync epics and tickets with gg jira from gg_jira 0.2
+
 ## 17.8.0 - 2026-12-07
 
 ### Added
