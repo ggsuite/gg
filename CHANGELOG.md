@@ -1,5 +1,11 @@
 # Changelog
 
+## 17.10.0 - 2026-12-15
+
+### Changed
+
+- Take gg_jira 0.3: labels and the main branch rule
+
 ## 17.9.0 - 2026-12-14
 
 ### Changed
