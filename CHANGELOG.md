@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Take gg_jira 0.3: labels and the main branch rule
+
+gg jira syncs the labels of epics and tickets in both directions
+gg jira push sends only what is on the main branch
+
 ## 17.9.0 - 2026-12-14
 
 ### Changed
