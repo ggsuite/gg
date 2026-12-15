@@ -348,10 +348,11 @@ packages:
   gg_jira:
     dependency: "direct main"
     description:
-      path: "../gg_jira"
-      relative: true
-    source: path
-    version: "0.2.2"
+      name: gg_jira
+      sha256: "28241b2e02004580f0648bbc4c47802a359fa9b5dfa07e4261512ca57e39b35b"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.3.0"
   gg_json:
     dependency: transitive
     description:
