@@ -15,6 +15,7 @@ import 'gg_version.dart';
 import 'host/gg_host.dart';
 import 'host/gg_http_client.dart';
 import 'project_detector.dart';
+import 'warn_outdated_gg.dart';
 import 'windows_developer_mode.dart';
 
 /// Runs the `gg` command line with [args] and returns the exit code.
@@ -32,12 +33,23 @@ import 'windows_developer_mode.dart';
 ///
 /// When the installed [GgHost] offers [GgHost.http], every request of
 /// `package:http` goes through it, see [GgHttpClient].
+///
+/// With [warnOutdatedGg] the newest gg is looked up while the command runs,
+/// and a newer one is named after it, see [WarnOutdatedGg]. An embedder
+/// passes none: it ships its own gg.
 Future<int> runGg({
   required List<String> args,
   required GgLog ggLog,
   ProjectMode Function()? detectMode,
+  WarnOutdatedGg? warnOutdatedGg,
 }) {
-  Future<int> run() => _runGg(args: args, ggLog: ggLog, detectMode: detectMode);
+  Future<int> run() async {
+    final hint = args.contains('--version') ? null : warnOutdatedGg?.hint();
+    final code = await _runGg(args: args, ggLog: ggLog, detectMode: detectMode);
+    await _logHint(hint, ggLog);
+    return code;
+  }
+
   final callbacks = GgHost.installed?.http;
   return callbacks == null
       ? run()
@@ -81,4 +93,16 @@ Future<int> _runGg({
   }
 
   return ggExitCode;
+}
+
+/// Logs the outcome of [hint], waiting [WarnOutdatedGg.timeout] at most: a
+/// slow pub.dev must not hold the command up.
+Future<void> _logHint(Future<String?>? hint, GgLog ggLog) async {
+  final text = await hint?.timeout(
+    WarnOutdatedGg.timeout,
+    onTimeout: () => null,
+  );
+  if (text != null) {
+    ggLog('\n$text');
+  }
 }

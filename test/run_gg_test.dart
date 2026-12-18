@@ -55,6 +55,53 @@ void main() {
         });
       });
 
+      group('- outdated gg', () {
+        WarnOutdatedGg warn({String? latest = '99.0.0', Duration? delay}) =>
+            WarnOutdatedGg(
+              installed: ggVersion,
+              cacheFile: null,
+              fetchLatest: () async {
+                if (delay != null) await Future<void>.delayed(delay);
+                return latest;
+              },
+            );
+
+        test('names a newer gg after the command', () async {
+          await runGg(args: ['--help'], ggLog: ggLog, warnOutdatedGg: warn());
+          expect(
+            messages.last,
+            contains('gg 99.0.0 is available, you have $ggVersion.'),
+          );
+        });
+
+        test('says nothing when gg is up to date', () async {
+          await runGg(
+            args: ['--help'],
+            ggLog: ggLog,
+            warnOutdatedGg: warn(latest: ggVersion),
+          );
+          expect(messages.join(), isNot(contains('is available')));
+        });
+
+        test('does not wait for a slow pub.dev', () async {
+          await runGg(
+            args: ['--help'],
+            ggLog: ggLog,
+            warnOutdatedGg: warn(delay: const Duration(seconds: 10)),
+          );
+          expect(messages.join(), isNot(contains('is available')));
+        });
+
+        test('stays out of --version', () async {
+          await runGg(
+            args: ['--version'],
+            ggLog: ggLog,
+            warnOutdatedGg: warn(),
+          );
+          expect(messages, [ggVersion]);
+        });
+      });
+
       group('- Windows developer mode', () {
         test('stops gg with exit code 1 when it is disabled', () async {
           fakeWindows(FakeReg.value('0x0'));

@@ -61,6 +61,10 @@ gg
 
 `GgMulti` (from `gg_multi`) contributes `can`, `did`, and `do` at the root (`ls` lives under `do`) by iterating over its `.subcommands.values` — inside a gg ticket workspace `gg <cmd>` therefore runs gg_multi by default. `ProjectDetector` (`lib/src/project_detector.dart`) guards this in `bin/gg.dart`: in a standalone project the root commands only print a hint to use `gg one <cmd> …`; outside any recognized project they abort with an error explaining both options. `gg do init` is exempt from this guard (see `modeIndependentCommandPaths`), because it bootstraps a new ocean and must therefore run outside of one. A git repository counts as a standalone project only when it is one (`_isRepository`): a `.git` folder with a `HEAD`, or a `.git` file as a worktree or submodule has it. A folder merely called `.git` — an interrupted clone, the leftovers of another tool — used to turn every folder below it into a standalone project; a stray `.git` in a home directory did that to the whole home directory, and to the temp folders the tests of this repo work in.
 
+### Update hint
+
+`WarnOutdatedGg` (`lib/src/warn_outdated_gg.dart`) asks pub.dev for the newest gg at most once a day (cache `~/.gg/gg_latest.json`, 3 s timeout) and returns a hint naming the newer version and `dart pub global activate gg`; a prerelease never counts, every failure stays silent. `runGg(warnOutdatedGg:)` starts the lookup with the command and logs the hint after it, waiting at most `WarnOutdatedGg.timeout`; `--version` gets none. Only `bin/gg.dart` passes one (`WarnOutdatedGg.standard`, which is null with `GG_NO_UPDATE_CHECK` or `CI` set): an embedder ships its own gg, and the tests never reach the network.
+
 ### helix (`gg dna`)
 
 `GgDna` (`lib/src/commands/gg_dna.dart`) registers the subcommands of

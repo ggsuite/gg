@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Name a newer gg after a command
+
+WarnOutdatedGg asks pub.dev once a day, GG_NO_UPDATE_CHECK and CI turn it off
+
 ## 17.10.0 - 2026-12-15
 
 ### Changed
