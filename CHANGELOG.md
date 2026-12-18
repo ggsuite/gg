@@ -1,5 +1,11 @@
 # Changelog
 
+## 17.11.0 - 2026-12-18
+
+### Changed
+
+- Name a newer gg after a command
+
 ## 17.10.0 - 2026-12-15
 
 ### Changed

@@ -37,6 +37,11 @@ On Windows, gg needs the **developer mode**, because it creates symbolic
 links. Enable it under Settings → System → For developers → Developer Mode
 (or run `start ms-settings:developers`). Without it, gg stops with a hint.
 
+gg looks up the newest version on pub.dev once a day and, after a command,
+names a newer one with the command that installs it. The lookup never
+blocks a command; set `GG_NO_UPDATE_CHECK` to turn it off. It is off on CI
+(`CI` is set).
+
 ## Command Overview
 
 ```

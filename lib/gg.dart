@@ -19,3 +19,4 @@ export 'src/host/gg_host_io.dart';
 export 'src/host/gg_host_io_overrides.dart';
 export 'src/project_detector.dart';
 export 'src/run_gg.dart';
+export 'src/warn_outdated_gg.dart';

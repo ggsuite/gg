@@ -9,13 +9,21 @@
 import 'dart:io';
 
 import 'package:gg/gg.dart';
+import 'package:gg_process/gg_process.dart';
 
 export 'package:gg/gg.dart' show runGg;
 
 // .............................................................................
 // coverage:ignore-start
 Future<void> main(List<String> args) async {
-  exitCode = await runGg(args: args, ggLog: print);
+  exitCode = await runGg(
+    args: args,
+    ggLog: print,
+    warnOutdatedGg: WarnOutdatedGg.standard(
+      installed: ggVersion,
+      environment: ggPlatform.environment,
+    ),
+  );
 }
 
 // coverage:ignore-end

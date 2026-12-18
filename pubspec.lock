@@ -421,10 +421,10 @@ packages:
     dependency: transitive
     description:
       name: gg_multi_core
-      sha256: f9088cfc753e87bd4c7db9fca478b5d6171c4a6e6cb95f2511ae927dfc0b0c64
+      sha256: aa91eb3d4114c7cdbd53504d8c272baa166f1e08f4104d8d5c4c38af307e70cd
       url: "https://pub.dev"
     source: hosted
-    version: "4.23.0"
+    version: "4.26.0"
   gg_multi_do_publish:
     dependency: transitive
     description:
@@ -706,7 +706,7 @@ packages:
     source: hosted
     version: "1.5.3"
   pub_semver:
-    dependency: transitive
+    dependency: "direct main"
     description:
       name: pub_semver
       sha256: "261236774e8b1d69cfc6b9eabbc96c40f25e7a2d6b171f3385d4f65d5734fb24"
