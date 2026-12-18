@@ -418,12 +418,13 @@ packages:
     source: hosted
     version: "4.14.2"
   gg_multi_core:
-    dependency: "direct overridden"
+    dependency: transitive
     description:
-      path: "../gg_multi_core"
-      relative: true
-    source: path
-    version: "4.25.0"
+      name: gg_multi_core
+      sha256: aa91eb3d4114c7cdbd53504d8c272baa166f1e08f4104d8d5c4c38af307e70cd
+      url: "https://pub.dev"
+    source: hosted
+    version: "4.26.0"
   gg_multi_do_publish:
     dependency: transitive
     description:
